@@ -1,50 +1,321 @@
 <!DOCTYPE html>
-<!--
-    Licensed to the Apache Software Foundation (ASF) under one
-    or more contributor license agreements.  See the NOTICE file
-    distributed with this work for additional information
-    regarding copyright ownership.  The ASF licenses this file
-    to you under the Apache License, Version 2.0 (the
-    "License"); you may not use this file except in compliance
-    with the License.  You may obtain a copy of the License at
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
 
-    http://www.apache.org/licenses/LICENSE-2.0
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self' 'unsafe-inline';
+                   img-src 'self' data: blob: content:;
+                   font-src 'self';
+                   connect-src 'self';">
 
-    Unless required by applicable law or agreed to in writing,
-    software distributed under the License is distributed on an
-    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-     KIND, either express or implied.  See the License for the
-    specific language governing permissions and limitations
-    under the License.
--->
-<html>
-    <head>
-        <meta charset="utf-8">
-        <!--
-        Customize this policy to fit your own app's needs. For more guidance, please refer to the docs:
-            https://cordova.apache.org/docs/en/latest/
-        Some notes:
-            * https://ssl.gstatic.com is required only on Android and is needed for TalkBack to function properly
-            * Disables use of inline scripts in order to mitigate risk of XSS vulnerabilities. To change this:
-                * Enable inline JS: add 'unsafe-inline' to default-src
-        -->
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
-        <meta name="format-detection" content="telephone=no">
-        <meta name="msapplication-tap-highlight" content="no">
-        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
-        <meta name="color-scheme" content="light dark">
-        <link rel="stylesheet" href="css/index.css">
-        <title>Hello World</title>
-    </head>
-    <body>
-        <div class="app">
-            <h1>Apache Cordova</h1>
-            <div id="deviceready" class="blink">
-                <p class="event listening">Connecting to Device</p>
-                <p class="event received">Device is Ready</p>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+
+    <title>Campus UFMT</title>
+
+    <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- Tela 01: Mapa do campus -->
+        <section id="screen-map" class="screen active">
+
+            <header class="app-header">
+                <div class="brand">
+                    <h1>Campus UFMT</h1>
+                    <p>Campus Cuiabá</p>
+                </div>
+
+                <button id="btn-location"
+                        class="icon-button"
+                        aria-label="Minha localização">
+                    <img src="assets/icons/locate-fixed.svg" alt="">
+                </button>
+            </header>
+
+            <div class="search-container">
+                <img src="assets/icons/search.svg" alt="">
+
+                <input type="search"
+                       id="search-building"
+                       placeholder="Buscar prédio ou unidade"
+                       aria-label="Buscar prédio ou unidade">
+
+                <div id="search-results" hidden></div>
             </div>
-        </div>
-        <script src="cordova.js"></script>
-        <script src="js/index.js"></script>
-    </body>
+
+            <div id="campus-map" aria-label="Mapa do campus"></div>
+
+            <div class="map-legend">
+                <span class="legend-item">
+                    <span class="legend-dot open"></span>
+                    Ocorrências abertas
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-dot location"></span>
+                    Sua localização
+                </span>
+            </div>
+
+        </section>
+
+        <!-- Tela 02: Informações do prédio -->
+        <section id="screen-building" class="screen">
+
+            <header class="page-header">
+                <button class="back-button" data-screen="map"
+                        aria-label="Voltar">
+                    <img src="assets/icons/arrow-left.svg" alt="">
+                </button>
+                <h2>Informações do prédio</h2>
+            </header>
+
+            <main class="page-content">
+
+                <div id="building-image" class="building-image"></div>
+
+                <h2 id="building-name"></h2>
+                <p id="building-description"></p>
+
+                <h3>Unidades</h3>
+                <div id="building-units"></div>
+
+                <button id="btn-new-report"
+                        class="primary-button">
+                    Registrar ocorrência
+                </button>
+
+                <h3>Ocorrências neste local</h3>
+                <div id="building-reports"></div>
+
+            </main>
+
+        </section>
+
+        <!-- Tela 03: Registrar ocorrência -->
+        <section id="screen-report" class="screen">
+
+            <header class="page-header">
+                <button class="back-button" data-screen="building"
+                        aria-label="Voltar">
+                    <img src="assets/icons/arrow-left.svg" alt="">
+                </button>
+                <h2>Nova ocorrência</h2>
+            </header>
+
+            <main class="page-content">
+
+                <form id="report-form">
+
+                    <div class="form-group">
+                        <label for="report-building">Prédio</label>
+                        <input id="report-building" readonly required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-unit">Unidade</label>
+                        <select id="report-unit" required>
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-place-type">
+                            Tipo de local
+                        </label>
+
+                        <select id="report-place-type" required>
+                            <option value="">Selecione</option>
+                            <option value="sala">Sala de aula</option>
+                            <option value="laboratorio">Laboratório</option>
+                            <option value="banheiro">Banheiro</option>
+                            <option value="corredor">Corredor</option>
+                            <option value="hall">Hall</option>
+                            <option value="ca">Centro acadêmico</option>
+                            <option value="externo">Área externa</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-place">
+                            Identificação do local
+                        </label>
+
+                        <input id="report-place"
+                               type="text"
+                               placeholder="Ex.: Sala 03, bloco A">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-category">Categoria</label>
+
+                        <select id="report-category" required>
+                            <option value="">Selecione</option>
+                            <option value="eletrica">Elétrica</option>
+                            <option value="hidraulica">Hidráulica</option>
+                            <option value="climatizacao">Climatização</option>
+                            <option value="limpeza">Limpeza</option>
+                            <option value="estrutura">Estrutura</option>
+                            <option value="acessibilidade">Acessibilidade</option>
+                            <option value="mobiliario">Mobiliário</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-description">Descrição</label>
+
+                        <textarea id="report-description"
+                                  rows="5"
+                                  placeholder="Descreva o problema encontrado..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fotografia</label>
+
+                        <button type="button"
+                                id="btn-camera"
+                                class="photo-button">
+
+                            <img src="assets/icons/camera.svg" alt="">
+                            <span>Adicionar fotografia</span>
+
+                        </button>
+
+                        <img id="photo-preview"
+                             alt="Fotografia da ocorrência"
+                             hidden>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Publicar ocorrência
+                    </button>
+
+                </form>
+
+            </main>
+
+        </section>
+
+        <!-- Tela 04: Mural de ocorrências -->
+        <section id="screen-feed" class="screen">
+
+            <header class="page-header">
+                <h2>Mural de ocorrências</h2>
+            </header>
+
+            <main class="page-content">
+
+                <p>Acompanhe os problemas registrados no campus.</p>
+
+                <div class="filter-group">
+                    <button class="filter-button active"
+                            data-filter="all">
+                        Todas
+                    </button>
+
+                    <button class="filter-button"
+                            data-filter="open">
+                        Abertas
+                    </button>
+
+                    <button class="filter-button"
+                            data-filter="resolved">
+                        Resolvidas
+                    </button>
+                </div>
+
+                <div id="feed-list"></div>
+
+            </main>
+
+        </section>
+
+        <!-- Tela 05: Detalhes da ocorrência -->
+        <section id="screen-details" class="screen">
+
+            <header class="page-header">
+                <button class="back-button" data-screen="feed"
+                        aria-label="Voltar">
+                    <img src="assets/icons/arrow-left.svg" alt="">
+                </button>
+
+                <h2>Detalhes da ocorrência</h2>
+            </header>
+
+            <main class="page-content">
+
+                <div id="report-details"></div>
+
+                <button id="btn-resolve"
+                        class="primary-button"
+                        hidden>
+                    Marcar como resolvida
+                </button>
+
+            </main>
+
+        </section>
+
+        <!-- Tela 06: Histórico pessoal -->
+        <section id="screen-history" class="screen">
+
+            <header class="page-header">
+                <h2>Meus registros</h2>
+            </header>
+
+            <main class="page-content">
+
+                <p>Consulte as ocorrências registradas neste dispositivo.</p>
+
+                <div id="history-list"></div>
+
+            </main>
+
+        </section>
+
+        <!-- Menu inferior -->
+        <nav class="bottom-nav" aria-label="Menu principal">
+
+            <button class="nav-item active" data-screen="map">
+                <img src="assets/icons/map.svg" alt="">
+                <span>Mapa</span>
+            </button>
+
+            <button class="nav-item" data-screen="feed">
+                <img src="assets/icons/layout-list.svg" alt="">
+                <span>Mural</span>
+            </button>
+
+            <button class="nav-item" data-screen="history">
+                <img src="assets/icons/clipboard-list.svg" alt="">
+                <span>Meus registros</span>
+            </button>
+
+        </nav>
+
+        <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="lib/leaflet/leaflet.js"></script>
+    <script src="js/index.js"></script>
+
+</body>
 </html>

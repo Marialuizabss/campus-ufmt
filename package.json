@@ -33,5 +33,10 @@
     "platforms": [
       "android"
     ]
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "lucide-static": "^1.86.0"
   }
 }
