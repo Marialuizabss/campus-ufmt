@@ -30,20 +30,26 @@
     <div id="app">
 
         <!-- Tela 01: Mapa do campus -->
-        <section id="screen-map" class="screen active">
+<section id="screen-map" class="screen active">
 
-            <header class="app-header">
-                <div class="brand">
+    <header class="app-header">
+
+        <div class="header-top">
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <img src="assets/icons/university.svg" alt="">
+                </div>
+
+                <div class="brand-text">
                     <h1>Campus UFMT</h1>
                     <p>Campus Cuiabá</p>
                 </div>
+            </div>
 
-                <button id="btn-location"
-                        class="icon-button"
-                        aria-label="Minha localização">
-                    <img src="assets/icons/locate-fixed.svg" alt="">
-                </button>
-            </header>
+        </div>
+
+        <div class="search-row">
 
             <div class="search-container">
                 <img src="assets/icons/search.svg" alt="">
@@ -56,21 +62,91 @@
                 <div id="search-results" hidden></div>
             </div>
 
-            <div id="campus-map" aria-label="Mapa do campus"></div>
+            <button id="btn-filter"
+                    class="filter-icon-button"
+                    aria-label="Filtrar ocorrências">
+                <img src="assets/icons/list-filter.svg" alt="">
+            </button>
 
-            <div class="map-legend">
-                <span class="legend-item">
-                    <span class="legend-dot open"></span>
-                    Ocorrências abertas
-                </span>
+        </div>
 
-                <span class="legend-item">
-                    <span class="legend-dot location"></span>
-                    Sua localização
-                </span>
+    </header>
+
+    <div class="home-content">
+
+        <div class="map-container">
+
+            <div id="campus-map"
+                 aria-label="Mapa do campus">
+            </div>
+
+            <div class="map-controls">
+
+                <button id="btn-layers"
+                        class="map-control-button"
+                        aria-label="Camadas do mapa">
+                    <img src="assets/icons/layers.svg" alt="">
+                </button>
+
+                <button id="btn-location"
+                        class="map-control-button"
+                        aria-label="Minha localização">
+                    <img src="assets/icons/locate-fixed.svg" alt="">
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="map-legend">
+
+            <span class="legend-item">
+                <span class="legend-dot open"></span>
+                Abertas
+                <strong id="count-open">0</strong>
+            </span>
+
+            <span class="legend-item">
+                <span class="legend-dot resolved"></span>
+                Resolvidas
+                <strong id="count-resolved">0</strong>
+            </span>
+
+            <span class="legend-item">
+                <span class="legend-dot location"></span>
+                Sua localização
+            </span>
+
+        </div>
+
+        <section class="recent-section">
+
+            <div class="section-heading">
+
+                <h2>Ocorrências recentes</h2>
+
+                <button class="text-button"
+                        data-screen="feed">
+                    Ver todas
+                    <img src="assets/icons/chevron-right.svg" alt="">
+                </button>
+
+            </div>
+
+            <div id="recent-reports">
+
+                <div class="empty-state">
+                    <img src="assets/icons/clipboard-list.svg" alt="">
+                    <p>Nenhuma ocorrência registrada.</p>
+                </div>
+
             </div>
 
         </section>
+
+    </div>
+
+</section>
 
         <!-- Tela 02: Informações do prédio -->
         <section id="screen-building" class="screen">
