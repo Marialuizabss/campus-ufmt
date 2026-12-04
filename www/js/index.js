@@ -33,6 +33,20 @@ const App = {
         WelcomeService.init();
         CameraService.init();
 
+        DatabaseService.init()
+            .catch(error => {
+
+                console.error(
+                    'Erro ao inicializar banco:',
+                    error
+                );
+
+                this.showToast(
+                    'Não foi possível inicializar o armazenamento.'
+                );
+
+            });
+
         BuildingSearch.init()
             .then(() => {
 
