@@ -30,6 +30,7 @@ const App = {
         this.bindEvents();
         this.initMap();
         this.renderEmptyStates();
+        WelcomeService.init();
 
         console.log('Campus UFMT inicializado.');
     },
@@ -161,8 +162,23 @@ const App = {
 
         document.getElementById('btn-location')
             .addEventListener('click', () => {
-                this.getLocation();
+                this.toggleLocation();
             });
+
+        document.getElementById('btn-campus')
+            .addEventListener('click', () => {
+
+                if (this.locationPending) {
+                    this.disableLocation(false);
+                }
+
+                this.returnToCampus();
+
+                this.showToast('Mapa do campus.');
+
+            });
+
+        this.updateLocationButton();
 
         document.getElementById('btn-layers')
             .addEventListener('click', () => {
@@ -245,6 +261,166 @@ const App = {
        GEOLOCALIZAÇÃO
        ============================================== */
 
+    locationRequestId: 0,
+    locationPending: false,
+    locationMargin: 300,
+
+    getCampusBounds() {
+
+        const campus = CampusMap.layers.campus;
+
+        if (!campus) {
+            return null;
+        }
+
+        const bounds = campus.getBounds();
+
+        return bounds.isValid() ? bounds : null;
+
+    },
+
+    returnToCampus() {
+
+        if (!this.map) {
+            return;
+        }
+
+        const bounds = this.getCampusBounds();
+
+        if (bounds) {
+
+            this.map.fitBounds(bounds, {
+                padding: [15, 15],
+                maxZoom: 18
+            });
+
+        } else {
+
+            this.map.setView(
+                [-15.6095, -56.0640],
+                16
+            );
+
+        }
+
+    },
+
+    isNearCampus(coordinates) {
+
+        const bounds = this.getCampusBounds();
+
+        if (!bounds) {
+            return false;
+        }
+
+        const point = L.latLng(coordinates);
+
+        const closestPoint = L.latLng(
+
+            Math.max(
+                bounds.getSouth(),
+                Math.min(
+                    bounds.getNorth(),
+                    point.lat
+                )
+            ),
+
+            Math.max(
+                bounds.getWest(),
+                Math.min(
+                    bounds.getEast(),
+                    point.lng
+                )
+            )
+
+        );
+
+        return point.distanceTo(closestPoint)
+            <= this.locationMargin;
+
+    },
+
+    updateLocationButton() {
+
+        const button = document.getElementById(
+            'btn-location'
+        );
+
+        if (!button) {
+            return;
+        }
+
+        const active = Boolean(this.locationMarker);
+        const enabled = active || this.locationPending;
+
+        button.classList.toggle(
+            'location-active',
+            active
+        );
+
+        button.classList.toggle(
+            'location-pending',
+            this.locationPending
+        );
+
+        button.setAttribute(
+            'aria-pressed',
+            String(enabled)
+        );
+
+        const label = this.locationPending
+            ? 'Cancelar busca de localização'
+            : active
+                ? 'Desativar localização'
+                : 'Ativar localização';
+
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+
+    },
+
+    disableLocation(notify = true) {
+
+        this.locationRequestId++;
+        this.locationPending = false;
+
+        if (this.locationMarker && this.map) {
+
+            this.map.removeLayer(
+                this.locationMarker
+            );
+
+        }
+
+        this.locationMarker = null;
+
+        this.updateLocationButton();
+
+        if (notify) {
+
+            this.showToast(
+                'Localização desativada.'
+            );
+
+        }
+
+    },
+
+    toggleLocation() {
+
+        if (this.locationMarker || this.locationPending) {
+
+            this.disableLocation();
+            this.returnToCampus();
+
+        } else {
+
+            this.getLocation();
+
+        }
+
+    },
+
     getLocation() {
 
         if (!navigator.geolocation) {
@@ -254,32 +430,74 @@ const App = {
             );
 
             return;
+
         }
 
-        if (!this.map) {
+        if (!this.map || this.locationPending) {
             return;
         }
 
-        this.showToast('Buscando sua localização...');
+        if (!this.getCampusBounds()) {
+
+            this.showToast(
+                'Aguarde o carregamento do mapa.'
+            );
+
+            return;
+
+        }
+
+        const requestId = ++this.locationRequestId;
+
+        this.locationPending = true;
+
+        this.updateLocationButton();
+
+        this.showToast(
+            'Buscando sua localização...'
+        );
 
         navigator.geolocation.getCurrentPosition(
 
             position => {
 
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
+                if (requestId !== this.locationRequestId) {
+                    return;
+                }
+
+                this.locationPending = false;
 
                 const coordinates = [
-                    latitude,
-                    longitude
+                    position.coords.latitude,
+                    position.coords.longitude
                 ];
 
+                if (!this.isNearCampus(coordinates)) {
+
+                    this.disableLocation(false);
+
+                    this.returnToCampus();
+
+                    this.showToast(
+                        'Você está fora da região do campus. Explore o mapa normalmente.'
+                    );
+
+                    return;
+
+                }
+
                 if (this.locationMarker) {
-                    this.map.removeLayer(this.locationMarker);
+
+                    this.map.removeLayer(
+                        this.locationMarker
+                    );
+
                 }
 
                 this.locationMarker = L.circleMarker(
+
                     coordinates,
+
                     {
                         radius: 8,
                         color: '#FFFFFF',
@@ -287,6 +505,7 @@ const App = {
                         fillColor: '#2563EB',
                         fillOpacity: 1
                     }
+
                 ).addTo(this.map);
 
                 this.locationMarker.bindPopup(
@@ -295,11 +514,23 @@ const App = {
 
                 this.map.setView(coordinates, 17);
 
-                this.showToast('Localização encontrada.');
+                this.updateLocationButton();
+
+                this.showToast(
+                    'Localização encontrada.'
+                );
 
             },
 
             error => {
+
+                if (requestId !== this.locationRequestId) {
+                    return;
+                }
+
+                this.disableLocation(false);
+
+                this.returnToCampus();
 
                 console.error(
                     'Erro de geolocalização:',
@@ -307,7 +538,9 @@ const App = {
                 );
 
                 this.showToast(
-                    'Não foi possível obter sua localização.'
+                    error.code === 1
+                        ? 'Localização não autorizada.'
+                        : 'Não foi possível obter sua localização.'
                 );
 
             },
@@ -319,7 +552,9 @@ const App = {
             }
 
         );
+
     },
+
 
     /* ==============================================
        PESQUISA DE PRÉDIOS

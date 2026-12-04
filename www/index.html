@@ -27,7 +27,76 @@
 
 <body>
 
-    <div id="app">
+        <!-- Tela de boas-vindas -->
+    <section id="welcome-screen"
+             class="welcome-screen"
+             aria-labelledby="welcome-title">
+
+        <header class="welcome-header">
+
+            <div class="welcome-logo">
+                <img src="assets/icons/university.svg" alt="">
+            </div>
+
+            <h1>Campus UFMT</h1>
+            <p>Campus Cuiabá</p>
+
+        </header>
+
+        <main class="welcome-content">
+
+            <div class="welcome-location-icon">
+                <img src="assets/icons/map-pin.svg" alt="">
+            </div>
+
+            <h2 id="welcome-title">
+                Você está próximo à UFMT?
+            </h2>
+
+            <p class="welcome-description">
+                Ative sua localização para encontrar os prédios
+                e se orientar pelo campus com mais facilidade.
+            </p>
+
+            <div class="welcome-actions">
+
+                <button id="welcome-yes"
+                        class="welcome-button welcome-primary">
+
+                    <img src="assets/icons/locate-fixed.svg" alt="">
+                    Sim, estou nas proximidades
+
+                </button>
+
+                <button id="welcome-no"
+                        class="welcome-button welcome-secondary">
+
+                    Não, quero explorar o campus
+
+                </button>
+
+            </div>
+
+            <div class="welcome-privacy">
+
+                <img src="assets/icons/shield-check.svg" alt="">
+
+                <p>
+                    Sua localização será utilizada apenas
+                    para orientação no mapa.
+                </p>
+
+            </div>
+
+        </main>
+
+        <footer class="welcome-footer">
+            Conheça. Colabore. Cuide do campus.
+        </footer>
+
+    </section>
+
+    <div id="app" inert>
 
         <!-- Tela 01: Mapa do campus -->
 <section id="screen-map" class="screen active">
@@ -86,6 +155,13 @@
                         class="map-control-button"
                         aria-label="Camadas do mapa">
                     <img src="assets/icons/layers.svg" alt="">
+                </button>
+
+                <button id="btn-campus"
+                        class="map-control-button"
+                        aria-label="Retornar ao campus"
+                        title="Retornar ao campus">
+                    <img src="assets/icons/university.svg" alt="">
                 </button>
 
                 <button id="btn-location"
@@ -393,6 +469,7 @@
     <script src="lib/leaflet/leaflet.js"></script>
     <script src="js/services/map-labels.js"></script>
     <script src="js/services/map.js"></script>
+    <script src="js/services/welcome.js"></script>
     <script src="js/index.js"></script>
         
 </body>
