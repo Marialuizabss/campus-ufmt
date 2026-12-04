@@ -135,12 +135,26 @@ const App = {
 
         this.currentScreen = screenName;
 
+        if (screenName === 'history') {
+
+            OccurrenceService.renderHistory();
+
+        }
+
+        if (screenName === 'building') {
+
+            OccurrenceService.renderBuilding(
+                this.selectedBuilding
+            );
+
+        }
+
         const navigationMap = {
             map: 'map',
             building: 'map',
             report: 'map',
             feed: 'feed',
-            details: 'feed',
+            details: OccurrenceService.detailsOrigin === 'building' ? 'map' : OccurrenceService.detailsOrigin,
             history: 'history'
         };
 
@@ -286,11 +300,7 @@ const App = {
         document.getElementById('report-form')
             .addEventListener('submit', event => {
 
-                event.preventDefault();
-
-                this.showToast(
-                    'O armazenamento ainda não está disponível.'
-                );
+                OccurrenceService.publish(event);
 
             });
 
@@ -739,7 +749,7 @@ document.addEventListener('deviceready', () => {
 
             building: 'map',
             report: 'building',
-            details: 'feed',
+            details: OccurrenceService.detailsOrigin === 'building' ? 'map' : OccurrenceService.detailsOrigin,
             feed: 'map',
             history: 'map'
 
