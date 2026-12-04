@@ -924,3 +924,74 @@ img {
         margin: 0 auto;
     }
 }
+
+/* Estilização do mapa vetorial */
+
+#campus-map {
+    background: #F0EFE9;
+}
+
+.building-label {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+    color: #003D29;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.building-label::before {
+    display: none;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 14px;
+}
+
+.leaflet-popup-content {
+    font-family: 'Inter', sans-serif;
+    color: #003D29;
+}
+
+.leaflet-control-zoom {
+    border: none !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.leaflet-control-zoom a {
+    color: #003D29 !important;
+    background: #FFFFFF !important;
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+}
+
+/* Etiquetas das edificações */
+
+.campus-building-label {
+    background: transparent;
+    border: none;
+    pointer-events: none !important;
+}
+
+.campus-building-label span {
+    display: block;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    color: #003D29;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-shadow:
+        1px 1px 0 #FFFFFF,
+        -1px -1px 0 #FFFFFF,
+        1px -1px 0 #FFFFFF,
+        -1px 1px 0 #FFFFFF;
+    pointer-events: none;
+}

@@ -149,6 +149,8 @@ const App = {
         }).addTo(this.map);
 
         console.log('Leaflet inicializado.');
+        
+        CampusMap.init(this.map);
     },
 
     /* ==============================================
