@@ -204,6 +204,7 @@ const BuildingDetails = {
         );
 
         form.reset();
+        CameraService.reset();
 
         document.getElementById(
             'report-building'

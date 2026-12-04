@@ -352,6 +352,20 @@
                         <img id="photo-preview"
                              alt="Fotografia da ocorrência"
                              hidden>
+
+                        <div id="photo-actions" hidden>
+
+                            <button type="button" id="photo-replace">
+                                <img src="assets/icons/refresh-cw.svg" alt="">
+                                Substituir
+                            </button>
+
+                            <button type="button" id="photo-remove">
+                                <img src="assets/icons/trash-2.svg" alt="">
+                                Remover
+                            </button>
+
+                        </div>
                     </div>
 
                     <button type="submit" class="primary-button">
@@ -472,7 +486,106 @@
     <script src="js/services/welcome.js"></script>
     <script src="js/services/building-search.js"></script>
     <script src="js/services/building-details.js"></script>
+    <script src="js/services/camera.js"></script>
     <script src="js/index.js"></script>
         
+
+    <!-- Menu de fotografias -->
+    <div id="photo-menu" class="photo-overlay" hidden>
+
+        <div class="photo-sheet"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="photo-menu-title">
+
+            <div class="photo-sheet-handle"></div>
+
+            <h2 id="photo-menu-title">Adicionar fotografia</h2>
+
+            <p>Escolha como deseja adicionar a imagem.</p>
+
+            <button type="button"
+                    id="photo-take"
+                    class="photo-option">
+
+                <span class="photo-option-icon">
+                    <img src="assets/icons/camera.svg" alt="">
+                </span>
+
+                <span class="photo-option-text">
+                    <strong>Tirar fotografia</strong>
+                    <small>Utilizar a câmera do dispositivo</small>
+                </span>
+
+                <img class="photo-arrow"
+                     src="assets/icons/chevron-right.svg" alt="">
+
+            </button>
+
+            <button type="button"
+                    id="photo-gallery"
+                    class="photo-option">
+
+                <span class="photo-option-icon">
+                    <img src="assets/icons/images.svg" alt="">
+                </span>
+
+                <span class="photo-option-text">
+                    <strong>Escolher da galeria</strong>
+                    <small>Selecionar uma imagem existente</small>
+                </span>
+
+                <img class="photo-arrow"
+                     src="assets/icons/chevron-right.svg" alt="">
+
+            </button>
+
+            <button type="button"
+                    id="photo-cancel"
+                    class="photo-cancel">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Webcam para testes no navegador -->
+    <div id="webcam-modal" class="photo-overlay" hidden>
+
+        <div class="photo-sheet"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="webcam-title">
+
+            <h2 id="webcam-title">Tirar fotografia</h2>
+
+            <video id="webcam-video"
+                   autoplay
+                   playsinline
+                   muted></video>
+
+            <button type="button"
+                    id="webcam-capture"
+                    class="primary-button"
+                    disabled>
+                Capturar fotografia
+            </button>
+
+            <button type="button"
+                    id="webcam-cancel"
+                    class="photo-cancel">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+    <input type="file"
+           id="photo-file"
+           accept="image/*"
+           hidden>
+
 </body>
 </html>

@@ -31,6 +31,7 @@ const App = {
         this.initMap();
         this.renderEmptyStates();
         WelcomeService.init();
+        CameraService.init();
 
         BuildingSearch.init()
             .then(() => {
@@ -263,9 +264,9 @@ const App = {
 
         document.getElementById('btn-camera')
             .addEventListener('click', () => {
-                this.showToast(
-                    'A integração com a câmera será implementada.'
-                );
+
+                CameraService.openMenu();
+
             });
 
         document.getElementById('report-form')
