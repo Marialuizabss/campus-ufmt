@@ -297,7 +297,7 @@
       "format": "esm"
     },
     "src/firebase.js": {
-      "bytes": 3614,
+      "bytes": 3418,
       "imports": [
         {
           "path": "node_modules/firebase/app/dist/esm/index.esm.js",
@@ -379,10 +379,10 @@
           "bytesInOutput": 0
         },
         "src/firebase.js": {
-          "bytesInOutput": 1486
+          "bytesInOutput": 1367
         }
       },
-      "bytes": 654137
+      "bytes": 654018
     }
   }
 }

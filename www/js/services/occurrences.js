@@ -221,6 +221,8 @@ const OccurrenceService = {
 
         App.showScreen('history');
 
+        SyncService.syncPending();
+
         App.showToast(
             'Ocorrência registrada com sucesso!'
         );

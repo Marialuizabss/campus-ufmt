@@ -88,11 +88,7 @@ const FirebaseService = {
                     resolved_at: null
                 });
 
-                if (data.status === "resolvida") {
-                    throw new Error(
-                        "A ocorrência precisa ser publicada antes da resolução."
-                    );
-                }
+                
 
                 return data;
             }

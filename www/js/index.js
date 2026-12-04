@@ -33,7 +33,9 @@ const App = {
         WelcomeService.init();
         CameraService.init();
 
+
         DatabaseService.init()
+            .then(() => SyncService.init())
             .catch(error => {
 
                 console.error(
