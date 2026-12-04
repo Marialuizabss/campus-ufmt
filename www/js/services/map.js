@@ -326,9 +326,9 @@ const CampusMap = {
             if (layer.setStyle) {
 
                 layer.setStyle({
-                    color: '#003D29',
+                    color: '#04166F',
                     weight: 2,
-                    fillColor: '#A9C9B5'
+                    fillColor: '#B4C2EF'
                 });
 
             }

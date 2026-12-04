@@ -282,7 +282,7 @@ const BuildingSearch = {
                 pane: 'search-highlight',
                 interactive: false,
                 style: {
-                    color: '#003D29',
+                    color: '#04166F',
                     weight: 2,
                     fillColor: '#82B89B',
                     fillOpacity: 0.65
