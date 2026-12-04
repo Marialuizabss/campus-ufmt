@@ -1297,3 +1297,91 @@ img {
     line-height: 1.5;
     text-align: center;
 }
+
+
+/* ==========================================
+   INFORMACOES DA EDIFICACAO
+   ========================================== */
+
+#building-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: #E0E9DF;
+    border-radius: 16px;
+    color: #68736D;
+    font-size: 12px;
+}
+
+#building-image .building-placeholder-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.45;
+}
+
+#building-image .building-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#building-name {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #003D29;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+#building-description {
+    color: #68736D;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#building-units {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 24px;
+}
+
+.building-unit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E3E8E3;
+    border-radius: 12px;
+    color: #003D29;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.building-unit-item img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.building-unit-empty {
+    padding: 16px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    color: #68736D;
+    font-size: 13px;
+}
+
+#btn-new-report {
+    width: 100%;
+    margin-bottom: 24px;
+    min-height: 50px;
+}

@@ -255,6 +255,8 @@ const App = {
                     return;
                 }
 
+                BuildingDetails.prepareReport();
+
                 this.showScreen('report');
 
             });

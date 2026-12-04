@@ -315,15 +315,9 @@ const CampusMap = {
 
         layer.on('click', () => {
 
-            const content = document.createElement('div');
+            layer.closeTooltip();
 
-            const title = document.createElement('strong');
-
-            title.textContent = name;
-
-            content.appendChild(title);
-
-            layer.bindPopup(content).openPopup();
+            BuildingDetails.open(feature);
 
         });
 
