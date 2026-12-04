@@ -137,6 +137,17 @@ const App = {
 
         this.currentScreen = screenName;
 
+        if (screenName === 'feed') {
+
+            const activeFilter = document.querySelector(
+                '.filter-button.active'
+            );
+
+            this.renderFeed(
+                activeFilter?.dataset.filter || 'all'
+            );
+        }
+
         if (screenName === 'history') {
 
             OccurrenceService.renderHistory();
@@ -651,7 +662,7 @@ const App = {
 
     renderEmptyStates() {
 
-        this.renderFeed('all');
+        this.renderEmptyState('feed-list', 'Nenhuma ocorrência registrada.');
 
         this.renderEmptyState(
             'history-list',
@@ -669,20 +680,73 @@ const App = {
         );
     },
 
-    renderFeed(filter = 'all') {
+    feedRequestId: 0,
+
+    async renderFeed(filter = 'all') {
+
+        const requestId = ++this.feedRequestId;
 
         const messages = {
-
             all: 'Nenhuma ocorrência registrada.',
             open: 'Nenhuma ocorrência aberta.',
             resolved: 'Nenhuma ocorrência resolvida.'
-
         };
 
         this.renderEmptyState(
             'feed-list',
-            messages[filter] || messages.all
+            'Carregando ocorrências...'
         );
+
+        try {
+
+            if (!SyncService.isOnline()) {
+
+                this.renderEmptyState(
+                    'feed-list',
+                    'Conecte-se à internet para consultar o mural.'
+                );
+
+                return;
+            }
+
+            let records = await FirebaseService.getOccurrences();
+
+            if (requestId !== this.feedRequestId) {
+                return;
+            }
+
+            if (filter === 'open') {
+                records = records.filter(
+                    record => record.status === 'aberta'
+                );
+            }
+
+            if (filter === 'resolved') {
+                records = records.filter(
+                    record => record.status === 'resolvida'
+                );
+            }
+
+            OccurrenceService.renderList(
+                'feed-list',
+                records,
+                'feed',
+                messages[filter] || messages.all
+            );
+
+        } catch (error) {
+
+            if (requestId !== this.feedRequestId) {
+                return;
+            }
+
+            console.error('Erro ao carregar mural:', error);
+
+            this.renderEmptyState(
+                'feed-list',
+                'Não foi possível carregar as ocorrências.'
+            );
+        }
     },
 
     renderEmptyState(containerId, message) {
