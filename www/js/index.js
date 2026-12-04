@@ -32,6 +32,52 @@ const App = {
         this.renderEmptyStates();
         WelcomeService.init();
 
+        BuildingSearch.init()
+            .then(() => {
+
+                const input = document.getElementById(
+                    'search-building'
+                );
+
+                if (input.value.trim()) {
+                    BuildingSearch.render(input.value);
+                }
+
+            })
+            .catch(error => {
+
+                console.error(
+                    'Erro ao inicializar pesquisa:',
+                    error
+                );
+
+                this.showToast(
+                    'Não foi possível carregar a pesquisa.'
+                );
+
+            });
+
+        document.addEventListener('click', event => {
+
+            if (!event.target.closest('.search-container')) {
+
+                document.getElementById(
+                    'search-results'
+                ).hidden = true;
+
+            }
+
+        });
+
+        document.getElementById('search-building')
+            .addEventListener('focus', event => {
+
+                if (event.target.value.trim()) {
+                    BuildingSearch.render(event.target.value);
+                }
+
+            });
+
         console.log('Campus UFMT inicializado.');
     },
 
@@ -562,31 +608,12 @@ const App = {
 
     searchBuildings(value) {
 
-        const results = document.getElementById(
-            'search-results'
-        );
-
-        const query = value.trim();
-
-        results.replaceChildren();
-
-        if (!query) {
-
-            results.hidden = true;
-
-            return;
+        if (!value.trim()) {
+            BuildingSearch.clearHighlight();
         }
 
-        const message = document.createElement('p');
+        BuildingSearch.render(value);
 
-        message.className = 'empty-state';
-
-        message.textContent =
-            'O catálogo de prédios ainda não está disponível.';
-
-        results.appendChild(message);
-
-        results.hidden = false;
     },
 
     /* ==============================================

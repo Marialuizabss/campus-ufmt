@@ -1192,3 +1192,108 @@ img {
         opacity: 0.55;
     }
 }
+
+
+/* ==========================================
+   RESULTADOS DA PESQUISA
+   ========================================== */
+
+.app-header {
+    position: relative;
+    z-index: 1100;
+    overflow: visible;
+}
+
+#search-results {
+    max-height: 320px;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E3E8E3;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    z-index: 1200;
+    overscroll-behavior: contain;
+}
+
+#search-results[hidden] {
+    display: none !important;
+}
+
+.building-search-result {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 8px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.building-search-result + .building-search-result {
+    border-top: 1px solid #EEF0EC;
+}
+
+.building-search-result:hover,
+.building-search-result:active {
+    background: #F0F5EF;
+}
+
+.search-result-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #E0EBE2;
+}
+
+.search-result-icon img {
+    width: 21px;
+    height: 21px;
+    filter: invert(15%) sepia(39%)
+            saturate(1580%) hue-rotate(122deg);
+}
+
+.search-result-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.search-result-text strong {
+    color: #003D29;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.search-result-text small {
+    color: #68736D;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.search-result-arrow {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: 0.5;
+}
+
+.search-empty {
+    padding: 20px 12px;
+    color: #68736D;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
