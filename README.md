@@ -13,10 +13,10 @@ Aplicativo colaborativo para registro e acompanhamento de ocorrências de infrae
 3.  [Tecnologias e arquitetura](#3-tecnologias-e-arquitetura)
 4.  [Configuração do ambiente](#4-configuração-do-ambiente)
 5.  [Fluxo de trabalho com Git](#5-fluxo-de-trabalho-com-git)
-6.  [Divisão das responsabilidades](#6-divisão-das-responsabilidades)
-7.  [Tarefa 1 — Interface de ocorrências](#7-tarefa-1--interface-de-ocorrências)
-8.  [Tarefa 2 — Mapa interativo](#8-tarefa-2--mapa-interativo)
-9.  [Tarefa 3 — Catálogo de edificações](#9-tarefa-3--catálogo-de-edificações)
+6.  [Orientações de colaboração](#6-orientações-de-colaboração)
+7.  [Funcionalidades pendentes](#7-funcionalidades-pendentes)
+8.  [Consulta de ocorrências por edificação](#8-consulta-de-ocorrências-por-edificação)
+9.  [Catálogo de edificações](#9-catálogo-de-edificações)
 10. [Contratos de dados e serviços](#10-contratos-de-dados-e-serviços)
 11. [Padrões de desenvolvimento](#11-padrões-de-desenvolvimento)
 12. [Testes e critérios de entrega](#12-testes-e-critérios-de-entrega)
@@ -50,7 +50,7 @@ Trata-se de um protótipo acadêmico, não de um canal oficial de atendimento da
 | Sincronização após reconexão                       | Testada no navegador                                       |
 | Histórico, detalhes, mural e filtros               | Testados no navegador                                      |
 | Resolução de ocorrências                           | Serviço remoto existente; interface e integração pendentes |
-| Contadores, recentes, marcadores e camadas         | Pendentes                                                  |
+| Contadores, recentes e filtros por prédio         | Pendentes                                                  |
 | Catálogo de fotos e revisão de edificações         | Pendente                                                   |
 | Validação Android e APK final                      | Pendentes                                                  |
 
@@ -120,7 +120,7 @@ flowchart TD
     D -->|Sim| F[SyncService]
     F --> G[Firebase Firestore]
     G --> H[Mural e filtros]
-    G --> I[Tela inicial e marcadores]
+    G --> I[Tela inicial e consulta por prédio]
 ```
 
 As novas funcionalidades visuais devem consumir os serviços existentes. Não criar outro banco, outra coleção, outro projeto Firebase ou uma segunda implementação de sincronização.
@@ -155,18 +155,16 @@ cd campus-ufmt
 git branch -a
 ```
 
-Executar **somente o comando da sua tarefa**:
+Criar uma branch própria com um nome descritivo (exemplo):
 
 ``` powershell
-# Colega 1
-git switch feature/interface-ocorrencias
-# Colega 2
-git switch feature/mapa-interativo
-# Colega 3
-git switch feature/catalogo-edificacoes
+git switch main
+git pull --ff-only origin main
+git switch -c feature/melhorias-ocorrencias
+git push -u origin feature/melhorias-ocorrencias
 ```
 
-As branches já foram criadas e publicadas. Não criar outras com os mesmos nomes. Conferir:
+Escolher um nome que ainda não exista no repositório. Conferir:
 
 ``` powershell
 git branch --show-current
@@ -190,7 +188,7 @@ Para testar em formato de celular: F12, Ctrl+Shift+M, selecionar um dispositivo 
 
 ### Regras obrigatórias
 
-- Trabalhar exclusivamente na branch atribuída.
+- Trabalhar exclusivamente na própria branch.
 - A `main` é a versão de integração, controlada pela responsável pelo projeto.
 - Não fazer push direto, merge ou alterações de configuração na `main`.
 - Não trabalhar na branch de outro colega.
@@ -220,39 +218,17 @@ git commit -m "feat: implementa interface de resolucao"
 git push
 ```
 
-O caminho acima é um exemplo da tarefa 1; substitua pelos arquivos da sua tarefa. Para arquivos novos, confira `git status` e revise o conteúdo antes de adicioná-los. Evite `git add .` indiscriminadamente.
+O caminho acima é apenas um exemplo; substitua pelos arquivos da sua tarefa. Para arquivos novos, confira `git status` e revise o conteúdo antes de adicioná-los. Evite `git add .` indiscriminadamente.
 
-Prefira commits pequenos e claros, como `feat: adiciona marcadores de ocorrencias`, `fix: corrige responsividade dos cards` ou `docs: registra fontes das fotografias`.
+Prefira commits pequenos e claros, como `feat: adiciona filtros de ocorrencias`, `fix: corrige responsividade dos cards` ou `docs: registra fontes das fotografias`.
 
-## 6. Divisão das responsabilidades
+## 6. Orientações de colaboração
 
-| Responsável                 | Branch                          | Entrega                                                                    |
-|-----------------------------|---------------------------------|----------------------------------------------------------------------------|
-| Colega 1                    | `feature/interface-ocorrencias` | Interface de resolução, contadores e recentes                              |
-| Colega 2                    | `feature/mapa-interativo`       | Marcadores, interação e camadas                                            |
-| Colega 3 (se confirmado)    | `feature/catalogo-edificacoes`  | Fotos, nomes, siglas, descrições e unidades                                |
-| Responsável pela integração | `main`                          | Firebase, SQLite, sincronização, resolução efetiva, revisão, APK e entrega |
+As atividades devem ser combinadas entre os integrantes, sem atribuição fixa neste documento. Cada colaborador cria sua própria branch a partir da `main` atualizada e abre um Pull Request ao concluir.
 
-### Limites de edição
+Preservar os serviços existentes. Alterações em Firebase, SQLite, sincronização, plugins, dependências, configuração e regras de segurança devem ser combinadas com a responsável pela integração. Editar somente os trechos necessários de HTML, CSS e JavaScript e documentar os pontos de integração no PR.
 
-| Arquivo ou área                                                                             | Responsabilidade                                                                  |
-|---------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| `www/js/services/occurrences.js`                                                            | Colega 1, somente apresentação                                                    |
-| `www/js/services/home.js` (sugerido, novo)                                                  | Colega 1                                                                          |
-| `www/js/services/map-markers.js` (sugerido, novo)                                           | Colega 2                                                                          |
-| `www/js/services/map.js`, `map-labels.js`                                                   | Colega 2, somente mudanças necessárias                                            |
-| `www/data/buildings.json`, `www/assets/images/buildings/`                                   | Colega 3                                                                          |
-| `www/js/services/building-details.js`                                                       | Integração coordenada; pedir autorização antes de alterar                         |
-| `www/index.html`, `www/css/index.css`                                                       | Compartilhados: editar apenas a seção da tarefa, ou propor arquivos CSS separados |
-| `www/js/index.js`                                                                           | Responsável pela integração; documentar pontos de chamada necessários             |
-| `src/firebase.js`, `www/lib/firebase/`, `database.js`, `sync.js`, `camera.js`, `welcome.js` | Não alterar sem autorização                                                       |
-| `config.xml`, `package.json`, `package-lock.json`, GeoJSON e regras Firestore               | Não alterar sem autorização                                                       |
-
-Os nomes de arquivos novos são propostas, não serviços já existentes. Se for necessário incluir um script no HTML para testar, faça uma inclusão pontual e documente-a no PR. Não reorganize o HTML ou CSS inteiro.
-
-## 7. Tarefa 1 — Interface de ocorrências
-
-**Branch:** `feature/interface-ocorrencias`
+## 7. Funcionalidades pendentes
 
 ### 7.1 Interface de resolução
 
@@ -290,46 +266,17 @@ Os nomes de arquivos novos são propostas, não serviços já existentes. Se for
 - [ ] Cards e detalhes não apresentam rolagem horizontal em tela de 360 px.
 - [ ] Mural, filtros e histórico continuam funcionando.
 
-## 8. Tarefa 2 — Mapa interativo
+## 8. Consulta de ocorrências por edificação
 
-**Branch:** `feature/mapa-interativo`
+A tela de informações do prédio já apresenta os registros associados à edificação. Manter o mapa limpo, sem adicionar marcadores de ocorrências.
 
-### 8.1 Marcadores de ocorrências
+- Confirmar a consulta de registros remotos de outros usuários, filtrando pelo `building_id` da edificação selecionada.
+- Preservar os registros locais pendentes e evitar duplicatas pelo ID da ocorrência.
+- Permitir consultar ocorrências abertas e resolvidas, com filtros ou seções claras.
+- Reutilizar os cards e a navegação existentes; tratar ausência de registros, indisponibilidade remota e funcionamento offline.
+- Preservar a seleção de prédios, pesquisa e geolocalização.
 
-- Utilizar o mapa Leaflet existente (`App.map` / `CampusMap`). Não criar outro mapa.
-- Associar cada ocorrência à edificação por `building_id`, usando o identificador correspondente da geometria (`properties['@id']` ou `feature.id`, conforme os dados existentes).
-- Posicionar os marcadores com base na geometria real da edificação; usar o centro dos limites como aproximação visual quando adequado, não como localização precisa da ocorrência.
-- Utilizar laranja para ocorrências abertas e verde para resolvidas. Quando houver ambos os status, mostrar contagem por status ou marcadores distinguíveis; não ocultar as abertas.
-- Agrupar registros da mesma edificação para evitar sobreposição excessiva.
-- Manter uma camada Leaflet própria para marcadores. Limpar a camada antes de renderizar novamente para não duplicar elementos.
-- Ignorar IDs sem geometria correspondente de forma segura e registrar aviso no console. Não inventar coordenadas.
-- Disponibilizar uma função que receba a lista de ocorrências para atualização pela integração.
-
-### 8.2 Interação
-
-- Ao clicar no marcador, apresentar a edificação e as ocorrências correspondentes, permitindo acessar detalhes.
-- Preservar a seleção de polígonos, pesquisa, zoom, retorno ao campus e geolocalização.
-- Não alterar a lógica de precisão da localização ou o catálogo de edificações.
-- Se a consulta remota falhar, manter o mapa utilizável e informar que os dados de ocorrências estão indisponíveis.
-
-### 8.3 Botão de camadas
-
-Implementar o controle já existente (`btn-layers`) para permitir, por exemplo, mostrar/ocultar marcadores de ocorrências e rótulos, respeitando as camadas existentes. Não remover permanentemente edificações, vias ou atribuição OpenStreetMap. Documentar o ponto de ligação do evento para a responsável integrar no `index.js`.
-
-### Critérios de aceitação
-
-- [ ] Marcadores aparecem nas edificações corretas.
-- [ ] Cores e legenda correspondem ao status.
-- [ ] Múltiplas ocorrências no mesmo prédio são representadas sem confusão.
-- [ ] Atualizações não duplicam marcadores.
-- [ ] Clicar em marcador permite consultar registros.
-- [ ] Controle de camadas funciona.
-- [ ] Mapa, pesquisa e seleção continuam funcionando sem internet.
-- [ ] Atribuição OpenStreetMap preservada.
-
-## 9. Tarefa 3 — Catálogo de edificações
-
-**Branch:** `feature/catalogo-edificacoes`
+## 9. Catálogo de edificações
 
 ### 9.1 Identificação
 
@@ -443,7 +390,7 @@ try {
 }
 ```
 
-Usar dentro de função `async`. A verificação de conexão não garante que o servidor esteja acessível; sempre tratar exceções. A integração deve preferir compartilhar uma consulta entre contadores, recentes e marcadores, evitando requisições duplicadas. O Firebase é compartilhado pela equipe: não apagar documentos nem modificar regras, não publicar dados pessoais, não resolver registros de terceiros durante testes sem combinar previamente. Não incluir chaves privadas, contas de serviço ou tokens no Git.
+Usar dentro de função `async`. A verificação de conexão não garante que o servidor esteja acessível; sempre tratar exceções. A integração deve preferir compartilhar uma consulta entre contadores, recentes e consulta por prédio, evitando requisições duplicadas. O Firebase é compartilhado pela equipe: não apagar documentos nem modificar regras, não publicar dados pessoais, não resolver registros de terceiros durante testes sem combinar previamente. Não incluir chaves privadas, contas de serviço ou tokens no Git.
 
 ## 11. Padrões de desenvolvimento
 
