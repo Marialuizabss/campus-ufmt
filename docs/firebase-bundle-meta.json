@@ -1,0 +1,388 @@
+{
+  "inputs": {
+    "node_modules/@firebase/util/dist/postinstall.mjs": {
+      "bytes": 92,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@firebase/util/dist/index.esm.js": {
+      "bytes": 75224,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/util/dist/postinstall.mjs",
+          "kind": "import-statement",
+          "original": "./postinstall.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/component/dist/esm/index.esm.js": {
+      "bytes": 16394,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/logger/dist/esm/index.esm.js": {
+      "bytes": 7270,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/idb/build/wrap-idb-value.js": {
+      "bytes": 7495,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/idb/build/index.js": {
+      "bytes": 3524,
+      "imports": [
+        {
+          "path": "node_modules/idb/build/wrap-idb-value.js",
+          "kind": "import-statement",
+          "original": "./wrap-idb-value.js"
+        },
+        {
+          "path": "node_modules/idb/build/wrap-idb-value.js",
+          "kind": "import-statement",
+          "original": "./wrap-idb-value.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/app/dist/esm/index.esm.js": {
+      "bytes": 51102,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/component/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/component"
+        },
+        {
+          "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/logger"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/idb/build/index.js",
+          "kind": "import-statement",
+          "original": "idb"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/firebase/app/dist/esm/index.esm.js": {
+      "bytes": 811,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        },
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/auth/dist/esm/index-CI-XZ6Oy.js": {
+      "bytes": 469252,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/logger"
+        },
+        {
+          "path": "node_modules/@firebase/component/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/component"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/auth/dist/esm/index.js": {
+      "bytes": 2310,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/auth/dist/esm/index-CI-XZ6Oy.js",
+          "kind": "import-statement",
+          "original": "./index-CI-XZ6Oy.js"
+        },
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/logger"
+        },
+        {
+          "path": "node_modules/@firebase/component/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/component"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/firebase/auth/dist/esm/index.esm.js": {
+      "bytes": 70,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/auth/dist/esm/index.js",
+          "kind": "import-statement",
+          "original": "@firebase/auth"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js": {
+      "bytes": 11629,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/tslib/tslib.es6.mjs": {
+      "bytes": 18116,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js": {
+      "bytes": 41647,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/re2js/build/index.js": {
+      "bytes": 263378,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@firebase/firestore/dist/common-C7fSmnBW.esm.js": {
+      "bytes": 1263542,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js",
+          "kind": "import-statement",
+          "original": "@firebase/webchannel-wrapper/bloom-blob"
+        },
+        {
+          "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/logger"
+        },
+        {
+          "path": "node_modules/tslib/tslib.es6.mjs",
+          "kind": "import-statement",
+          "original": "tslib"
+        },
+        {
+          "path": "node_modules/@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js",
+          "kind": "import-statement",
+          "original": "@firebase/webchannel-wrapper/webchannel-blob"
+        },
+        {
+          "path": "node_modules/re2js/build/index.js",
+          "kind": "import-statement",
+          "original": "re2js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@firebase/firestore/dist/index.esm.js": {
+      "bytes": 79290,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/app"
+        },
+        {
+          "path": "node_modules/@firebase/component/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/component"
+        },
+        {
+          "path": "node_modules/@firebase/firestore/dist/common-C7fSmnBW.esm.js",
+          "kind": "import-statement",
+          "original": "./common-C7fSmnBW.esm.js"
+        },
+        {
+          "path": "node_modules/@firebase/firestore/dist/common-C7fSmnBW.esm.js",
+          "kind": "import-statement",
+          "original": "./common-C7fSmnBW.esm.js"
+        },
+        {
+          "path": "node_modules/@firebase/util/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/util"
+        },
+        {
+          "path": "node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js",
+          "kind": "import-statement",
+          "original": "@firebase/webchannel-wrapper/bloom-blob"
+        },
+        {
+          "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/logger"
+        },
+        {
+          "path": "node_modules/tslib/tslib.es6.mjs",
+          "kind": "import-statement",
+          "original": "tslib"
+        },
+        {
+          "path": "node_modules/@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js",
+          "kind": "import-statement",
+          "original": "@firebase/webchannel-wrapper/webchannel-blob"
+        },
+        {
+          "path": "node_modules/re2js/build/index.js",
+          "kind": "import-statement",
+          "original": "re2js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/firebase/firestore/dist/esm/index.esm.js": {
+      "bytes": 75,
+      "imports": [
+        {
+          "path": "node_modules/@firebase/firestore/dist/index.esm.js",
+          "kind": "import-statement",
+          "original": "@firebase/firestore"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/firebase.js": {
+      "bytes": 3614,
+      "imports": [
+        {
+          "path": "node_modules/firebase/app/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "firebase/app"
+        },
+        {
+          "path": "node_modules/firebase/auth/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "firebase/auth"
+        },
+        {
+          "path": "node_modules/firebase/firestore/dist/esm/index.esm.js",
+          "kind": "import-statement",
+          "original": "firebase/firestore"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "www/lib/firebase/firebase.bundle.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "src/firebase.js",
+      "inputs": {
+        "node_modules/@firebase/util/dist/postinstall.mjs": {
+          "bytesInOutput": 14
+        },
+        "node_modules/@firebase/util/dist/index.esm.js": {
+          "bytesInOutput": 9768
+        },
+        "node_modules/@firebase/component/dist/esm/index.esm.js": {
+          "bytesInOutput": 4224
+        },
+        "node_modules/@firebase/logger/dist/esm/index.esm.js": {
+          "bytesInOutput": 1737
+        },
+        "node_modules/@firebase/app/dist/esm/index.esm.js": {
+          "bytesInOutput": 10460
+        },
+        "node_modules/idb/build/wrap-idb-value.js": {
+          "bytesInOutput": 2017
+        },
+        "node_modules/idb/build/index.js": {
+          "bytesInOutput": 1047
+        },
+        "node_modules/firebase/app/dist/esm/index.esm.js": {
+          "bytesInOutput": 46
+        },
+        "node_modules/@firebase/auth/dist/esm/index-CI-XZ6Oy.js": {
+          "bytesInOutput": 88916
+        },
+        "node_modules/@firebase/auth/dist/esm/index.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/firebase/auth/dist/esm/index.esm.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js": {
+          "bytesInOutput": 11013
+        },
+        "node_modules/tslib/tslib.es6.mjs": {
+          "bytesInOutput": 299
+        },
+        "node_modules/@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js": {
+          "bytesInOutput": 39909
+        },
+        "node_modules/re2js/build/index.js": {
+          "bytesInOutput": 150580
+        },
+        "node_modules/@firebase/firestore/dist/common-C7fSmnBW.esm.js": {
+          "bytesInOutput": 259954
+        },
+        "node_modules/@firebase/firestore/dist/index.esm.js": {
+          "bytesInOutput": 6701
+        },
+        "node_modules/firebase/firestore/dist/esm/index.esm.js": {
+          "bytesInOutput": 0
+        },
+        "src/firebase.js": {
+          "bytesInOutput": 1486
+        }
+      },
+      "bytes": 654137
+    }
+  }
+}

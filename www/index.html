@@ -9,14 +9,14 @@
                    style-src 'self' 'unsafe-inline';
                    img-src 'self' data: blob: content:;
                    font-src 'self';
-                   connect-src 'self';">
+                   connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <meta name="format-detection" content="telephone=no">
     <meta name="msapplication-tap-highlight" content="no">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#04166F">
     <meta name="color-scheme" content="light">
 
     <title>Campus UFMT</title>
@@ -491,6 +491,7 @@
     <script src="js/services/camera.js"></script>
     <script src="js/services/database.js"></script>
     <script src="js/services/occurrences.js"></script>
+    <script src="lib/firebase/firebase.bundle.js"></script>
     <script src="js/index.js"></script>
         
 

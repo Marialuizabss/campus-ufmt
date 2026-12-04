@@ -5,7 +5,8 @@
   "description": "A sample Apache Cordova application that responds to the deviceready event.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:firebase": "esbuild src/firebase.js --bundle --platform=browser --format=iife --minify --outfile=www/lib/firebase/firebase.bundle.js --metafile=docs/firebase-bundle-meta.json"
   },
   "keywords": [
     "ecosystem:cordova"
@@ -17,7 +18,8 @@
     "cordova-plugin-camera": "^8.0.0",
     "cordova-plugin-geolocation": "^5.0.0",
     "cordova-plugin-network-information": "^3.1.0",
-    "cordova-sqlite-storage": "^7.0.0"
+    "cordova-sqlite-storage": "^7.0.0",
+    "esbuild": "^0.28.2"
   },
   "cordova": {
     "plugins": {
@@ -36,6 +38,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
+    "firebase": "^13.4.0",
     "leaflet": "^1.9.4",
     "lucide-static": "^1.86.0"
   }
