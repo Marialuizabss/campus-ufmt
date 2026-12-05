@@ -1,4 +1,3 @@
-
 'use strict';
 
 /* ==================================================
@@ -35,7 +34,7 @@ const App = {
 
 
         DatabaseService.init()
-            .then(() => SyncService.init())
+            .then(() => { SyncService.init(); OccurrenceService.renderHome(); })
             .catch(error => {
 
                 console.error(
@@ -136,6 +135,8 @@ const App = {
         target.classList.add('active');
 
         this.currentScreen = screenName;
+
+        if (screenName === 'map') OccurrenceService.renderHome();
 
         if (screenName === 'feed') {
 
@@ -319,10 +320,10 @@ const App = {
 
         document.getElementById('btn-resolve')
             .addEventListener('click', () => {
-                this.showToast(
-                    'A atualização de ocorrências será implementada.'
-                );
+                OccurrenceService.resolveSelected();
             });
+
+        document.getElementById('building-filter').addEventListener('change', () => OccurrenceService.renderBuilding(this.selectedBuilding));
 
         document.querySelectorAll('.filter-button')
             .forEach(button => {
@@ -815,7 +816,7 @@ document.addEventListener('deviceready', () => {
 
             building: 'map',
             report: 'building',
-            details: OccurrenceService.detailsOrigin === 'building' ? 'map' : OccurrenceService.detailsOrigin,
+            details: OccurrenceService.detailsOrigin,
             feed: 'map',
             history: 'map'
 

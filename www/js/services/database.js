@@ -374,6 +374,20 @@ const DatabaseService = {
 
     },
 
+    async applyRemoteResolution(record) {
+        await this.init();
+        if (this.mode === 'browser') {
+            const records = this.readBrowser();
+            const local = records.find(item => item.id === record.id);
+            if (local) {
+                Object.assign(local, {status: 'resolvida', resolved_at: record.resolved_at, synced: 1});
+                this.writeBrowser(records);
+            }
+        } else {
+            await this.execute("UPDATE occurrences SET status = 'resolvida', resolved_at = ?, synced = 1 WHERE id = ?", [record.resolved_at, record.id]);
+        }
+    },
+
     async resolveOccurrence(id) {
 
         await this.init();

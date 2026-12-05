@@ -3,6 +3,9 @@
 const OccurrenceService = {
 
     saving: false,
+    resolving: false,
+    buildingRequest: 0,
+    homeRequest: 0,
     detailsOrigin: 'history',
 
     categories: {
@@ -491,8 +494,8 @@ const OccurrenceService = {
 
         try {
 
-            const records = await DatabaseService
-                .getOccurrences();
+            await this.sharedRecords();
+            const records = await DatabaseService.getOccurrences();
 
             this.renderStats(records);
 
@@ -516,43 +519,69 @@ const OccurrenceService = {
 
     },
 
-    async renderBuilding(building) {
-
-        if (!building) {
-            return;
+    async sharedRecords() {
+        const local = await DatabaseService.getOccurrences();
+        let remote = [];
+        let online = false;
+        if (SyncService.isOnline()) {
+            try {
+                remote = await FirebaseService.getOccurrences();
+                online = true;
+                for (const record of remote) {
+                    if (record.status === 'resolvida' && local.some(item => item.id === record.id && item.status !== 'resolvida')) {
+                        await DatabaseService.applyRemoteResolution(record);
+                    }
+                }
+            } catch (error) { console.warn('Consulta remota indisponível:', error); }
         }
+        const merged = new Map(local.map(record => [record.id, record]));
+        remote.forEach(record => merged.set(record.id, record));
+        return { online, records: [...merged.values()].sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))) };
+    },
 
+    async renderHome() {
+        const request = ++this.homeRequest;
         try {
+            const { records, online } = await this.sharedRecords();
+            if (request !== this.homeRequest) return;
+            document.getElementById('count-open').textContent = records.filter(r => r.status === 'aberta').length;
+            document.getElementById('count-resolved').textContent = records.filter(r => r.status === 'resolvida').length;
+            document.getElementById('home-data-note').textContent = online ? 'Ocorrências do campus' : 'Sem consulta remota: exibindo registros locais';
+            this.renderList('recent-reports', records.slice(0,3), 'map', 'Nenhuma ocorrência registrada.');
+        } catch (error) { console.error(error); App.renderEmptyState('recent-reports','Não foi possível carregar os registros.'); }
+    },
 
-            const records = await DatabaseService
-                .getByBuilding(building.id);
+    async renderBuilding(building) {
+        if (!building) return;
+        const request = ++this.buildingRequest;
+        try {
+            const { records, online } = await this.sharedRecords();
+            if (request !== this.buildingRequest || App.selectedBuilding?.id !== building.id) return;
+            const items = records.filter(r => String(r.building_id) === String(building.id));
+            const filter = document.getElementById('building-filter').value;
+            document.getElementById('building-counts').textContent = `${items.filter(r => r.status === 'aberta').length} abertas · ${items.filter(r => r.status === 'resolvida').length} resolvidas${online ? '' : ' · registros locais'}`;
+            this.renderList('building-reports', items.filter(r => filter === 'all' || r.status === filter), 'building', 'Nenhuma ocorrência nesta situação.');
+        } catch (error) { console.error(error); if (request === this.buildingRequest) App.renderEmptyState('building-reports','Não foi possível carregar as ocorrências.'); }
+    },
 
-            if (App.selectedBuilding?.id !== building.id) {
-                return;
-            }
-
-            this.renderList(
-                'building-reports',
-                records,
-                'building',
-                'Nenhuma ocorrência neste local.'
-            );
-
-        } catch (error) {
-
-            console.error('Erro nas ocorrências:', error);
-
-            if (App.selectedBuilding?.id === building.id) {
-
-                App.renderEmptyState(
-                    'building-reports',
-                    'Não foi possível carregar as ocorrências.'
-                );
-
-            }
-
+    async resolveSelected() {
+        const record = App.selectedReport;
+        if (!record || record.status === 'resolvida' || this.resolving) return;
+        if (!SyncService.isOnline() || Number(record.synced) !== 1) {
+            App.showToast('Conecte-se e aguarde a sincronização antes de resolver.'); return;
         }
-
+        if (!window.confirm('Marcar esta ocorrência como resolvida?')) return;
+        const button = document.getElementById('btn-resolve');
+        const origin = this.detailsOrigin;
+        this.resolving = true;
+        button.disabled = true;
+        try {
+            const updated = await FirebaseService.resolveOccurrence(record.id);
+            await DatabaseService.applyRemoteResolution(updated);
+            if (App.currentScreen === 'details' && App.selectedReport?.id === record.id) this.openDetails({...updated, synced: 1}, origin);
+            App.showToast('Ocorrência resolvida com sucesso!');
+        } catch (error) { console.error(error); App.showToast('Não foi possível concluir a atualização. Consulte o mural novamente.'); }
+        finally { this.resolving = false; button.disabled = false; }
     },
 
     createDetailField(label, value) {
@@ -690,7 +719,7 @@ const OccurrenceService = {
 
         document.getElementById(
             'btn-resolve'
-        ).hidden = true;
+        ).hidden = record.status === 'resolvida';
 
         const backButton = document.querySelector(
             '#screen-details .back-button'

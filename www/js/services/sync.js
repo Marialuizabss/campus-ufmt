@@ -123,6 +123,8 @@ const SyncService = {
             this.running = false;
 
             if (synchronized > 0) {
+                if (App.currentScreen === 'map') OccurrenceService.renderHome();
+                if (App.currentScreen === 'feed') App.renderFeed(document.querySelector('.filter-button.active')?.dataset.filter || 'all');
 
                 if (App.currentScreen === 'history') {
                     OccurrenceService.renderHistory();
